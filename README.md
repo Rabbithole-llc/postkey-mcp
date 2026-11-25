@@ -1,5 +1,7 @@
 # Postkey MCP server: Instagram DM automation for AI agents
 
+[![Postkey MCP connector](https://glama.ai/mcp/connectors/pro.postkey/postkey/badges/score.svg)](https://glama.ai/mcp/connectors/pro.postkey/postkey)
+
 [Postkey](https://postkey.pro) (postkey.pro) is agentic Instagram DM automation and post scheduling. Connect your AI
 agent (Claude, ChatGPT, Cursor, Grok Bot, OpenClaw, Hermes Agent or any MCP client) and it can build comment-to-DM
 automations, send a link by DM when someone comments a keyword, gate the link behind a follow (follow to unlock),
