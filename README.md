@@ -37,7 +37,8 @@ Full steps and screenshots: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp)
 
 ## What your agent can do
 
-45 tools, all named `postkey_*`. A connection sees only the ones its sign-in allowed.
+62 tools as of 2026-12-10, all named `postkey_*`; the live list is at [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp). A
+connection sees only the ones its sign-in allowed.
 
 - **DM automations (Instagram):** list templates (comment to link, follow to unlock, collect emails, story replies,
   DM keyword replies and more), create one as a draft, change its keywords, link and messages (automations made with the Quick form; Flow Builder
@@ -52,10 +53,12 @@ Full steps and screenshots: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp)
 - **Start and safety:** `postkey_get_started` (the profile, its limits and what is set up), `postkey_guide`,
   `postkey_preview_action` (shows exactly what a send would do) and what is waiting for approval.
 - **X:** a check-before-send toolkit for an agent that posts with your own X access (rules, quiet hours, limits, STOP
-  list). Postkey itself only publishes posts you schedule on X.
+  list). Those tools send nothing on X. Postkey itself publishes the posts you schedule on X, and on the Create plan
+  and up its comment automations send one public reply or one DM to each person who comments your keyword. An agent
+  can draft those; a person approves them.
 
-Postkey also answers Messenger DMs for Facebook Pages; those automations are set up in the Postkey app, and follow to
-unlock is Instagram only.
+Postkey also runs DM automations and the Inbox for Facebook Pages (Messenger). An agent can build automations on a
+Page too; follow to unlock is Instagram only.
 
 ## You stay in control
 
