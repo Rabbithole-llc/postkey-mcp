@@ -86,7 +86,9 @@ new contact, a post published, an approval) to your own address, signed with
 
 - Website: [postkey.pro](https://postkey.pro)
 - MCP docs: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp)
+- Claude integration: [postkey.pro/ai-agents/claude](https://postkey.pro/ai-agents/claude) ([Rabbithole-llc/postkey-claude-plugin](https://github.com/Rabbithole-llc/postkey-claude-plugin))
 - REST API docs: [postkey.pro/docs/api](https://postkey.pro/docs/api)
+- Instagram messaging rules: [postkey.pro/guides/instagram-messaging-rules](https://postkey.pro/guides/instagram-messaging-rules)
 - Agent skill file: [postkey.pro/skills/postkey/SKILL.md](https://postkey.pro/skills/postkey/SKILL.md)
 - Support: [postkey.pro/support](https://postkey.pro/support)
 - Privacy: [postkey.pro/privacy](https://postkey.pro/privacy) · Terms: [postkey.pro/terms](https://postkey.pro/terms)
