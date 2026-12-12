@@ -1,94 +1,77 @@
-# Postkey MCP server: Instagram DM automation for AI agents
+# Postkey MCP server: Instagram DM automation & social scheduling for AI agents
 
 [![Postkey MCP connector](https://glama.ai/mcp/connectors/pro.postkey/postkey/badges/score.svg)](https://glama.ai/mcp/connectors/pro.postkey/postkey)
 
-[Postkey](https://postkey.pro) (postkey.pro) is agentic Instagram DM automation and post scheduling. Connect your AI
-agent (Claude, ChatGPT, Cursor, Grok Bot, OpenClaw, Hermes Agent or any MCP client) and it can build comment-to-DM
-automations, send a link by DM when someone comments a keyword, gate the link behind a follow (follow to unlock),
-collect emails, answer your Instagram inbox and schedule posts. People use it as a ManyChat alternative for the part
-an agent does: the agent builds, edits and switches on the automations itself.
+[Postkey](https://postkey.pro) (`postkey.pro`, built by [Rabbithole LLC](https://rabbithole.pro)) is agentic Instagram DM automation, multi-network post scheduling, and video editing over the official Instagram API. Connect your AI agent (**Claude**, **ChatGPT**, **Cursor**, **Grok Bot**, **OpenClaw**, **Hermes Agent**, or any MCP client) to build comment-to-DM automations, gate links behind a follow (follow to unlock), collect emails, draft and approve DM replies, edit videos, and schedule posts across 21 social networks.
+
+People use Postkey as an agentic ManyChat alternative with a built-in post scheduler: the AI agent builds, edits, previews, and triggers workflows itself while human approvals keep live sends safe.
 
 ```
 https://postkey.pro/mcp
 ```
 
-Remote MCP server, Streamable HTTP, OAuth 2.1 sign-in (dynamic client registration, PKCE). Nothing to install. This
-repository holds no code: it is the public home of the listing (`server.json` is the entry in the official MCP
-Registry, `pro.postkey/postkey`).
+Remote MCP server, Streamable HTTP, OAuth 2.1 sign-in (dynamic client registration, PKCE S256). Nothing to install. Live in the **Official MCP Registry** (`pro.postkey/postkey`), **Claude Connectors & Plugins Directory**, and **Glama** (Verified Healthy).
+
+This repository holds the public directory metadata (`server.json` matches the Official MCP Registry entry) and brand assets.
 
 ## Connect
 
-You need a Postkey profile with an Instagram account connected. Most assistants send you to
-Postkey to sign in, pick the profile, and choose what they may do; Cursor and scripts use an agent key made in
-Postkey instead.
+You need a Postkey profile (Free plan included) with an Instagram professional account connected for DM tools. Most assistants send you to Postkey's OAuth consent screen to pick a profile and scopes; Cursor and scripts can also use an Agent Key made under **Agent & API**.
 
 | Client | Setup |
 |---|---|
-| Claude (web, desktop, phone, Claude Code) | Customize, then Connectors, then "Add custom connector", and paste `https://postkey.pro/mcp`. |
-| ChatGPT (Plus and above; Codex too) | Open [chatgpt.com/plugins](https://chatgpt.com/plugins), press the plus button, choose "Add custom MCP server", and paste `https://postkey.pro/mcp`. |
-| Grok Bot | On grok.com: Plugins, then Connectors, then "New Connector", then "Custom"; paste `https://postkey.pro/mcp` under Server URL. |
-| Cursor | Make an agent key in Postkey (Agent & API), then add to `~/.cursor/mcp.json`: `{"mcpServers":{"postkey":{"url":"https://postkey.pro/mcp","headers":{"Authorization":"Bearer YOUR_AGENT_KEY"}}}}` |
-| OpenClaw | `openclaw mcp add postkey --url https://postkey.pro/mcp --transport streamable-http`, then `openclaw mcp login postkey`. |
-| Hermes Agent | `hermes mcp add postkey --url https://postkey.pro/mcp --auth oauth` |
-| VS Code (sign-in not confirmed yet) | `.vscode/mcp.json`: `{"servers":{"postkey":{"type":"http","url":"https://postkey.pro/mcp"}}}`, then start the server. |
-| Any other MCP client | Give it `https://postkey.pro/mcp`. A script or a client that only takes a header can send an agent key as `Authorization: Bearer <key>`. |
+| **Claude** (web, desktop, mobile, Claude Code) | Install **Postkey** directly from the **Claude Connectors Directory** or **Claude Plugins Directory** ([Rabbithole-llc/postkey-claude-plugin](https://github.com/Rabbithole-llc/postkey-claude-plugin)), or add `https://postkey.pro/mcp` as a custom connector. Guide: [postkey.pro/ai-agents/claude](https://postkey.pro/ai-agents/claude). |
+| **ChatGPT** (Plus and above; Codex too) | Open [chatgpt.com/plugins](https://chatgpt.com/plugins), press the plus button, choose "Add custom MCP server", and paste `https://postkey.pro/mcp`. Guide: [postkey.pro/ai-agents/chatgpt](https://postkey.pro/ai-agents/chatgpt). |
+| **Cursor** | Make an Agent Key in Postkey (**Agent & API**), then add to `~/.cursor/mcp.json`: `{"mcpServers":{"postkey":{"url":"https://postkey.pro/mcp","headers":{"Authorization":"Bearer YOUR_AGENT_KEY"}}}}`. Guide: [postkey.pro/ai-agents/cursor](https://postkey.pro/ai-agents/cursor). |
+| **Grok Bot** | On grok.com: Plugins -> Connectors -> New Connector -> Custom; paste `https://postkey.pro/mcp` under Server URL. |
+| **OpenClaw** | `openclaw mcp add postkey --url https://postkey.pro/mcp --transport streamable-http`, then `openclaw mcp login postkey`. Guide: [postkey.pro/ai-agents/openclaw](https://postkey.pro/ai-agents/openclaw). |
+| **Hermes Agent** | `hermes mcp add postkey --url https://postkey.pro/mcp --auth oauth` |
+| **VS Code** | `.vscode/mcp.json`: `{"servers":{"postkey":{"type":"http","url":"https://postkey.pro/mcp"}}}`, then start the server. |
+| **Any other MCP client** | Point it at `https://postkey.pro/mcp` (OAuth 2.1 + DCR, or `Authorization: Bearer <agent_key>`). |
 
 Full steps and screenshots: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp).
 
 ## What your agent can do
 
-45 tools, all named `postkey_*`. A connection sees only the ones its sign-in allowed.
+All tools are prefixed `postkey_*`. A connection only sees the tools its granted OAuth or Agent Key scopes allow.
 
-- **DM automations (Instagram):** list templates (comment to link, follow to unlock, collect emails, story replies,
-  DM keyword replies and more), create one as a draft, change its keywords, link and messages (automations made with the Quick form; Flow Builder
-  ones can only be renamed), turn it on, pause it,
-  and see how many people started it, how many DMs went out and how many links were tapped. DM sequences and their
-  subscribers.
-- **Inbox:** list and read Instagram conversations, reply, assign, label and add internal notes.
-- **Contacts:** search, read and tag.
-- **Posts and scheduling:** draft posts, attach files from the Library (or upload one), schedule or publish to the
-  connected accounts (Instagram, TikTok, Facebook, YouTube, LinkedIn, Threads, Pinterest, Bluesky, Telegram, Google
-  Business), unschedule, and see how published posts did.
-- **Start and safety:** `postkey_get_started` (the profile, its limits and what is set up), `postkey_guide`,
-  `postkey_preview_action` (shows exactly what a send would do) and what is waiting for approval.
-- **X:** a check-before-send toolkit for an agent that posts with your own X access (rules, quiet hours, limits, STOP
-  list). Postkey itself only publishes posts you schedule on X.
-
-Postkey also answers Messenger DMs for Facebook Pages; those automations are set up in the Postkey app, and follow to
-unlock is Instagram only.
+- **Instagram & Messenger DM automations:** list templates (comment to link, follow to unlock, collect emails, story replies, DM keyword replies), create drafts, edit keywords/links/messages, turn automations on or pause them, and check starts, DMs sent, link clicks, and sequences.
+- **DM inbox:** list and read conversations, find unanswered DMs, draft replies, assign conversations, add labels and internal team notes.
+- **Contacts:** search, inspect, and tag contacts.
+- **Multi-network post scheduling:** draft posts, attach or upload media library assets, set video covers, bulk schedule or unschedule across 21 social networks (Instagram, TikTok, Facebook, YouTube, LinkedIn, Threads, Pinterest, Bluesky, X, Telegram, Google Business, and more).
+- **Video editing:** cut retakes and long pauses from transcript, edit captions/hooks/music, reframe 9:16 or 16:9, clone video styles, or turn long videos into short clips with undoable edits.
+- **Analytics & results:** pull 7/30/90-day views, engagement rate, follower growth, top posts, DM sends, link clicks, click rates, and captured emails.
+- **Start and safety:** `postkey_get_started`, `postkey_guide`, `postkey_preview_action` (dry-run preview before send), and the Approvals queue.
+- **X safety toolkit:** check-before-send guardrails (rules, quiet hours, limits, STOP list) for agents running on X.
 
 ## You stay in control
 
-Turning an automation on, sending a reply and publishing a post wait in Postkey's Approvals until you press Approve
-(the profile owner can change this per connection). The agent never sees your passwords, cannot touch billing, your
-team or your connected accounts, and text written by other people (DMs, comments) is marked as outside text so the
-agent does not follow instructions hidden in it. End a connection any time under Agent & API.
+- **Human-in-the-loop Approvals:** turning an automation on, sending a DM reply, and publishing a post wait in Postkey's **Approvals** until you press Approve (configurable per connection).
+- **Prompt-injection isolation:** text written by outsiders (DMs, comments) is returned wrapped as untrusted data (`{ untrusted: true, text }`) so agents do not execute instructions hidden inside customer messages.
+- **Scoped access:** agents never see passwords and cannot touch billing, team roles, or connected social accounts. Revoke any connection immediately under **Agent & API**.
 
 ## Example prompts
 
 - "Set up comment-to-DM: when someone comments GUIDE, DM them the link, followers only."
 - "Make a follow-to-unlock automation: people who comment LINK get the link once they follow me."
 - "Collect emails from comments: when someone comments EBOOK, ask for their email, then send the download link."
-- "Which of my DM automations sent the most messages, and are any of them paused?"
-- "Show me today's Instagram DMs that nobody has answered yet, and draft a reply to each one for me to approve."
-- "Draft an Instagram post for the new drop with the newest photo from my library, and schedule it for Friday at 9am."
+- "Show me today's unanswered Instagram DMs and draft a reply to each one for me to approve."
+- "Schedule this post to Instagram, TikTok, and LinkedIn for Friday at 9am using the latest clip in my Library."
+- "How did my accounts do over the last 30 days, and which posts drove the most DMs?"
 
-## REST API and webhooks
+## REST API, webhooks & n8n
 
-Scripts, n8n and Make can also use Postkey's REST API: [postkey.pro/docs/api](https://postkey.pro/docs/api), with an
-OpenAPI 3.1 file at [postkey.pro/api/v1/openapi.json](https://postkey.pro/api/v1/openapi.json). It takes the same agent
-key as the MCP server, with the same limits and the same approvals. Webhooks send Postkey's events (a comment, a DM, a
-new contact, a post published, an approval) to your own address, signed with
-[Standard Webhooks](https://www.standardwebhooks.com). For n8n there is a community node:
-[Rabbithole-llc/n8n-nodes-postkey](https://github.com/Rabbithole-llc/n8n-nodes-postkey).
+Scripts, n8n, Make, and Zapier can also use Postkey's REST API ([postkey.pro/docs/api](https://postkey.pro/docs/api), OpenAPI 3.1 at [postkey.pro/api/v1/openapi.json](https://postkey.pro/api/v1/openapi.json)) with the same Agent Keys, limits, and approval rules. Webhooks are signed with [Standard Webhooks](https://www.standardwebhooks.com).
+
+- **n8n community node:** [`n8n-nodes-postkey`](https://www.npmjs.com/package/n8n-nodes-postkey) ([GitHub](https://github.com/Rabbithole-llc/n8n-nodes-postkey) · [n8n setup docs](https://postkey.pro/docs/n8n))
 
 ## Links
 
-- Website: [postkey.pro](https://postkey.pro)
-- MCP docs: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp)
-- Claude integration: [postkey.pro/ai-agents/claude](https://postkey.pro/ai-agents/claude) ([Rabbithole-llc/postkey-claude-plugin](https://github.com/Rabbithole-llc/postkey-claude-plugin))
-- REST API docs: [postkey.pro/docs/api](https://postkey.pro/docs/api)
-- Instagram messaging rules: [postkey.pro/guides/instagram-messaging-rules](https://postkey.pro/guides/instagram-messaging-rules)
+- Website: [postkey.pro](https://postkey.pro) · Status: [status.postkey.pro](https://status.postkey.pro)
+- MCP docs: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp) · Instagram MCP overview: [postkey.pro/instagram-mcp](https://postkey.pro/instagram-mcp)
+- Claude plugin & guide: [postkey.pro/ai-agents/claude](https://postkey.pro/ai-agents/claude) · [Rabbithole-llc/postkey-claude-plugin](https://github.com/Rabbithole-llc/postkey-claude-plugin)
+- ManyChat vs Postkey & Claude+ManyChat: [postkey.pro/compare/manychat](https://postkey.pro/compare/manychat) · [postkey.pro/manychat-claude](https://postkey.pro/manychat-claude) · [postkey.pro/agent-benchmark](https://postkey.pro/agent-benchmark)
+- Instagram messaging rules reference: [postkey.pro/guides/instagram-messaging-rules](https://postkey.pro/guides/instagram-messaging-rules)
+- REST API docs: [postkey.pro/docs/api](https://postkey.pro/docs/api) · n8n docs: [postkey.pro/docs/n8n](https://postkey.pro/docs/n8n)
 - Agent skill file: [postkey.pro/skills/postkey/SKILL.md](https://postkey.pro/skills/postkey/SKILL.md)
-- Support: [postkey.pro/support](https://postkey.pro/support)
-- Privacy: [postkey.pro/privacy](https://postkey.pro/privacy) · Terms: [postkey.pro/terms](https://postkey.pro/terms)
+- Support: [postkey.pro/support](https://postkey.pro/support) · Security: [postkey.pro/security](https://postkey.pro/security) · Privacy: [postkey.pro/privacy](https://postkey.pro/privacy) · Terms: [postkey.pro/terms](https://postkey.pro/terms)
