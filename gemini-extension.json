@@ -1,0 +1,15 @@
+{
+  "name": "postkey",
+  "version": "1.0.0",
+  "description": "Agentic Instagram DM automation and multi-platform social scheduling through Postkey's hosted MCP server (official Meta Instagram API): comment-to-DM links, follow to unlock, inbox replies, video edits, and analytics.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "postkey": {
+      "description": "Postkey hosted Streamable HTTP MCP server (OAuth 2.1)",
+      "httpUrl": "https://postkey.pro/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
