@@ -1,0 +1,20 @@
+{
+  "name": "postkey",
+  "version": "1.0.0",
+  "description": "Social media publishing, Instagram DM automations, unified inbox, analytics, and video editing across Instagram, X, Threads, TikTok, LinkedIn, YouTube, Pinterest, Facebook, and Bluesky via Postkey MCP.",
+  "author": {
+    "name": "Postkey",
+    "url": "https://postkey.pro"
+  },
+  "repository": "https://github.com/Rabbithole-llc/postkey-mcp",
+  "homepage": "https://postkey.pro",
+  "license": "MIT",
+  "keywords": [
+    "postkey",
+    "social-media",
+    "instagram",
+    "dm-automation",
+    "scheduling",
+    "mcp"
+  ]
+}
