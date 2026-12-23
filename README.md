@@ -1,6 +1,6 @@
 # Postkey MCP server: Instagram DM automation & social scheduling for Claude, ChatGPT & AI agents
 
-[![Postkey MCP connector](https://glama.ai/mcp/connectors/pro.postkey/postkey/badges/score.svg)](https://glama.ai/mcp/connectors/pro.postkey/postkey)
+[![Postkey MCP connector](https://glama.ai/mcp/connectors/pro.postkey/postkey/badges/score.svg)](https://glama.ai/mcp/connectors/pro.postkey/postkey) [![MCP security A](https://inite.ai/api/checks/mcp/badge/postkey.pro/mcp.svg)](https://inite.ai/en/mcp-check/postkey.pro/mcp)
 
 [Postkey](https://postkey.pro) (`postkey.pro`, built by [Rabbithole LLC](https://rabbithole.pro)) is an official-API **Instagram DM automation MCP server**, multi-network post scheduler, and transcript video editor built for AI agents. Connect **ChatGPT**, **Claude**, **Claude Code**, **Cursor**, **Gemini CLI**, **Grok**, **OpenClaw**, **Hermes Agent**, or any MCP client to set up comment-to-DM triggers, follow-to-unlock gates, email capture in DMs, draft and approve inbox replies, edit videos, and schedule posts across **21 social networks**.
 
